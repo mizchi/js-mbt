@@ -1,5 +1,5 @@
-// Generated using `moon info`, DON'T EDIT IT
-package "mizchi/js_node/v8"
+// Generated file, DON'T EDIT IT
+package "mizchi/js_node/node_v8"
 
 import {
   "mizchi/js_builtin/arraybuffer",

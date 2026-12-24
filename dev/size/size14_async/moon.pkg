@@ -4,4 +4,6 @@ import {
 
 warnings = "-9"
 
+supported_targets = "js"
+
 pkgtype(kind: "executable")

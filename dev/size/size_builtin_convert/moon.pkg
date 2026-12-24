@@ -7,4 +7,6 @@ import {
 
 warnings = "-71"
 
+supported_targets = "js"
+
 pkgtype(kind: "executable")

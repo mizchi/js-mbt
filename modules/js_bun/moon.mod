@@ -7,6 +7,8 @@ import {
   "mizchi/js_core@0.13.1",
 }
 
+readme = "README.md"
+
 repository = "https://github.com/mizchi/js.mbt"
 
 license = "MIT"

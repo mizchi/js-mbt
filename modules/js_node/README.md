@@ -53,7 +53,7 @@ This package will move to `mizchi/node` in future.
 | `node:tty` | `mizchi/js_node/tty` | 🧪 Tested | Terminal I/O |
 | `node:url` | `mizchi/js_node/url` | 🧪 Tested | URL parsing |
 | `node:util` | `mizchi/js_node/util` | 🧪 Tested | Utility functions |
-| `node:v8` | `mizchi/js_node/v8` | 🧪 Tested | V8 engine utilities |
+| `node:v8` | `mizchi/js_node/node_v8` | 🧪 Tested | V8 engine utilities |
 | `node:vm` | `mizchi/js_node/vm` | 🧪 Tested | VM script execution |
 | `node:wasi` | `mizchi/js_node/wasi` | 🧪 Tested | WASI support |
 | `node:worker_threads` | `mizchi/js_node/worker_threads` | 🧪 Tested | Worker threads |

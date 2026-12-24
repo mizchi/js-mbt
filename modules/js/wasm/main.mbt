@@ -1,14 +1,9 @@
-// main.mbt - WASM entry point and test exports
+// main.mbt - test exports, named with `#export_name`
 //
 // Known limitations with MoonBit WASM-GC + js-string-builtins:
 // - %identity for Int -> Any generates i32 instead of externref
 // - Any::cast() to String causes (ref extern) vs externref mismatch
 // - Int.to_string() has similar type issues
-
-///|
-fn main {
-  // Entry point for WASM module
-}
 
 // ============================================
 // Test: Object operations
@@ -16,6 +11,7 @@ fn main {
 
 ///|
 /// Test object creation and property access
+#export_name("test_object_ops")
 pub fn test_object_ops() -> String {
   let obj = @core.new_object()
   obj["name"] = @core.any("MoonBit")
@@ -34,6 +30,7 @@ pub fn test_object_ops() -> String {
 
 ///|
 /// Test null and undefined checks
+#export_name("test_null_undefined")
 pub fn test_null_undefined() -> String {
   let results = @core.new_object()
 
@@ -92,6 +89,7 @@ pub fn test_null_undefined() -> String {
 
 ///|
 /// Test object and array type checks
+#export_name("test_type_checks")
 pub fn test_type_checks() -> String {
   let results = @core.new_object()
 
@@ -140,6 +138,7 @@ pub fn test_type_checks() -> String {
 
 ///|
 /// Test globalThis access
+#export_name("test_global_this")
 pub fn test_global_this() -> String {
   let global = @core.global_this()
   let results = @core.new_object()
@@ -171,6 +170,7 @@ pub fn test_global_this() -> String {
 
 ///|
 /// Test calling JavaScript methods
+#export_name("test_method_calls")
 pub fn test_method_calls() -> String {
   let results = @core.new_object()
 
@@ -197,6 +197,7 @@ pub fn test_method_calls() -> String {
 
 ///|
 /// Test JSON parse and stringify
+#export_name("test_json")
 pub fn test_json() -> String {
   // Parse JSON string
   let parsed = @core.json_parse("{\"x\":\"one\",\"y\":\"two\"}")
@@ -211,6 +212,7 @@ pub fn test_json() -> String {
 // ============================================
 
 ///|
+#export_name("test_core")
 pub fn test_core() -> String {
   let obj = @core.new_object()
   obj["greeting"] = @core.any("Hello from WASM!")
@@ -220,6 +222,7 @@ pub fn test_core() -> String {
 
 ///|
 /// Exported function to test DOM operations from JavaScript
+#export_name("test_dom")
 pub fn test_dom() -> Unit {
   console_log("test_dom called from WASM")
 
@@ -246,6 +249,7 @@ pub fn test_dom() -> Unit {
 
 ///|
 /// Test creating nested DOM structure
+#export_name("test_dom_nested")
 pub fn test_dom_nested() -> Unit {
   console_log("test_dom_nested: Creating nested structure")
   let container = create_element("div")
@@ -274,6 +278,7 @@ pub fn test_dom_nested() -> Unit {
 
 ///|
 /// Test DOM attributes
+#export_name("test_dom_attributes")
 pub fn test_dom_attributes() -> Unit {
   console_log("test_dom_attributes: Testing attributes")
   let link = create_element("a")
@@ -292,6 +297,7 @@ pub fn test_dom_attributes() -> Unit {
 
 ///|
 /// Test innerHTML
+#export_name("test_dom_inner_html")
 pub fn test_dom_inner_html() -> Unit {
   console_log("test_dom_inner_html: Testing innerHTML")
   let div = create_element("div")
@@ -308,6 +314,7 @@ pub fn test_dom_inner_html() -> Unit {
 
 ///|
 /// Test querySelector
+#export_name("test_dom_query_selector")
 pub fn test_dom_query_selector() -> Unit {
   console_log("test_dom_query_selector: Testing querySelector")
   let div = create_element("div")
@@ -331,6 +338,7 @@ pub fn test_dom_query_selector() -> Unit {
 
 ///|
 /// Run all DOM tests (no event handlers - must be set up from JS)
+#export_name("test_dom_all")
 pub fn test_dom_all() -> Unit {
   console_log("=== Running All DOM Tests ===")
 
@@ -355,6 +363,7 @@ pub fn test_dom_all() -> Unit {
 
 ///|
 /// Test array operations including index access
+#export_name("test_array_ops")
 pub fn test_array_ops() -> String {
   let results = @core.new_object()
 
@@ -391,6 +400,7 @@ pub fn test_array_ops() -> String {
 ///|
 /// Test object utility functions
 /// Note: object_keys/object_values return MoonBit arrays which have type issues in WASM-GC
+#export_name("test_object_utils")
 pub fn test_object_utils() -> String {
   let results = @core.new_object()
 
@@ -430,6 +440,7 @@ pub fn test_object_utils() -> String {
 /// Test typeof function
 /// Note: typeof_ returns String which has WASM-GC type compatibility issues
 /// when converting to Any, so we test it indirectly
+#export_name("test_typeof")
 pub fn test_typeof() -> String {
   let results = @core.new_object()
 
@@ -486,6 +497,7 @@ pub fn test_typeof() -> String {
 
 ///|
 /// Test equal function for strict equality
+#export_name("test_equality")
 pub fn test_equality() -> String {
   let results = @core.new_object()
 
@@ -554,6 +566,7 @@ pub fn test_equality() -> String {
 
 ///|
 /// Test function invocation via _invoke
+#export_name("test_invoke")
 pub fn test_invoke() -> String {
   let results = @core.new_object()
 
@@ -591,6 +604,7 @@ pub fn test_invoke() -> String {
 
 ///|
 /// Test new constructor calls
+#export_name("test_constructor")
 pub fn test_constructor() -> String {
   let results = @core.new_object()
   let global = @core.global_this()
@@ -634,6 +648,7 @@ pub fn test_constructor() -> String {
 
 ///|
 /// Test ToAny trait implementations for primitive types
+#export_name("test_to_any")
 pub fn test_to_any() -> String {
   let results = @core.new_object()
 
@@ -688,6 +703,7 @@ pub fn test_to_any() -> String {
 
 ///|
 /// Test classList add/remove/toggle/contains
+#export_name("test_class_list")
 pub fn test_class_list() -> Unit {
   console_log("test_class_list: Testing classList operations")
   let div = create_element("div")
@@ -727,6 +743,7 @@ pub fn test_class_list() -> Unit {
 
 ///|
 /// Test dataset for data-* attributes
+#export_name("test_dataset")
 pub fn test_dataset() -> Unit {
   console_log("test_dataset: Testing data-* attributes")
   let div = create_element("div")
@@ -757,6 +774,7 @@ pub fn test_dataset() -> Unit {
 
 ///|
 /// Test DOM traversal functions
+#export_name("test_dom_traversal")
 pub fn test_dom_traversal() -> Unit {
   console_log("test_dom_traversal: Testing DOM traversal")
 
@@ -820,6 +838,7 @@ pub fn test_dom_traversal() -> Unit {
 
 ///|
 /// Test querySelectorAll
+#export_name("test_query_selector_all")
 pub fn test_query_selector_all() -> Unit {
   console_log("test_query_selector_all: Testing querySelectorAll")
   let container = create_element("div")
@@ -863,6 +882,7 @@ pub fn test_query_selector_all() -> Unit {
 
 ///|
 /// Test form input elements
+#export_name("test_form_elements")
 pub fn test_form_elements() -> Unit {
   console_log("test_form_elements: Testing form elements")
   let container = create_element("div")
@@ -930,6 +950,7 @@ pub fn test_form_elements() -> Unit {
 
 ///|
 /// Test cloneNode and replaceChild
+#export_name("test_clone_replace")
 pub fn test_clone_replace() -> Unit {
   console_log("test_clone_replace: Testing clone and replace")
   let container = create_element("div")
@@ -970,6 +991,7 @@ pub fn test_clone_replace() -> Unit {
 
 ///|
 /// Test attribute operations
+#export_name("test_attributes")
 pub fn test_attributes() -> Unit {
   console_log("test_attributes: Testing attribute operations")
   let results = @core.new_object()
@@ -1003,6 +1025,7 @@ pub fn test_attributes() -> Unit {
 
 ///|
 /// Test URL and URLSearchParams
+#export_name("test_url_api")
 pub fn test_url_api() -> String {
   let results = @core.new_object()
   let global = @core.global_this()
@@ -1037,6 +1060,7 @@ pub fn test_url_api() -> String {
 
 ///|
 /// Test localStorage (if available)
+#export_name("test_storage")
 pub fn test_storage() -> String {
   let results = @core.new_object()
   let global = @core.global_this()
@@ -1083,6 +1107,7 @@ pub fn test_storage() -> String {
 
 ///|
 /// Test try/catch behavior
+#export_name("test_error_handling")
 pub fn test_error_handling() -> String {
   let results = @core.new_object()
 
@@ -1126,6 +1151,7 @@ pub fn test_error_handling() -> String {
 
 ///|
 /// Test Math API
+#export_name("test_math_api")
 pub fn test_math_api() -> String {
   let results = @core.new_object()
   let global = @core.global_this()
@@ -1166,6 +1192,7 @@ pub fn test_math_api() -> String {
 
 ///|
 /// Test JavaScript String methods
+#export_name("test_string_methods")
 pub fn test_string_methods() -> String {
   let results = @core.new_object()
   let str = @core.any("Hello, World!")
@@ -1210,6 +1237,7 @@ pub fn test_string_methods() -> String {
 
 ///|
 /// Test Date API
+#export_name("test_date_api")
 pub fn test_date_api() -> String {
   let results = @core.new_object()
   let global = @core.global_this()
@@ -1246,6 +1274,7 @@ pub fn test_date_api() -> String {
 
 ///|
 /// Run all extended DOM tests
+#export_name("test_dom_extended")
 pub fn test_dom_extended() -> Unit {
   console_log("=== Running Extended DOM Tests ===")
   test_class_list()
