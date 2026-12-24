@@ -2,4 +2,6 @@ import {
   "mizchi/js_core" @core,
 }
 
+supported_targets = "js"
+
 pkgtype(kind: "executable")

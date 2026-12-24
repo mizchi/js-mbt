@@ -12,20 +12,20 @@ extern "js" fn ffi_request_new_with_init(
 ///|
 /// RequestInit - options for creating a Request or fetch call
 /// https://developer.mozilla.org/en-US/docs/Web/API/RequestInit
-pub struct RequestInit {
-  priv method_ : String?
-  priv headers : Headers?
-  priv body : @core.Any?
-  priv mode : String?
-  priv credentials : String?
-  priv cache : String?
-  priv redirect : String?
-  priv referrer : String?
-  priv referrerPolicy : String?
-  priv integrity : String?
-  priv keepalive : Bool?
-  priv signal : @js_async.AbortSignal?
-  priv priority : String?
+struct RequestInit {
+  method_ : String?
+  headers : Headers?
+  body : @core.Any?
+  mode : String?
+  credentials : String?
+  cache : String?
+  redirect : String?
+  referrer : String?
+  referrerPolicy : String?
+  integrity : String?
+  keepalive : Bool?
+  signal : @js_async.AbortSignal?
+  priority : String?
 }
 
 ///|

@@ -39,6 +39,39 @@ so `--only=js_web` or a plain run both publish just this one.
 
 ## [Unreleased]
 
+### Changed — MoonBit 1.0.0-rc3, and `mizchi/js_node/v8` is now `mizchi/js_node/node_v8`
+
+**Breaking:** the `node:v8` bindings moved from `mizchi/js_node/v8` to
+`mizchi/js_node/node_v8`. `moon` now reads a trailing `/v8` as a major-version
+module path and warns that the package is ambiguous. The warning has no code,
+so it cannot be turned off, and keeping the old path as an alias would bring
+it back. The API is unchanged:
+
+```diff
+ import {
+-  "mizchi/js_node/v8",
++  "mizchi/js_node/node_v8",
+ }
+```
+
+Call sites go from `@v8.serialize(..)` to `@node_v8.serialize(..)`, or keep
+`@v8` by importing it as `"mizchi/js_node/node_v8" @v8`.
+
+The rest of the workspace is now warning-free on `moon check --target all`,
+`moon build`, `moon test`, `moon info` and `moon package`:
+
+- `mizchi/js/wasm` is a `foreign_library` that names its exports with
+  `#export_name` instead of the deprecated `link.wasm-gc.exports`, and declares
+  `supported_targets = "wasm-gc"`. The 34 `test_*` exports are the same; the
+  empty `_start` is gone.
+- `mizchi/js_core` declares `pkgtype(kind: "library")` and no longer compiles
+  its js-only tests for other targets.
+- `mizchi/js_webextensions` and the `dev/size` fixtures declare
+  `supported_targets = "js"`.
+- `@http.RequestInit` is an abstract type. All its fields were already private;
+  build it with `RequestInit(..)` and read it through the getters as before.
+- `js_builtin`, `js_bun` and `js_node` set `readme`.
+
 ### Changed — constructors are now `Type(..)`, not `Type::new(..)`
 
 MoonBit unified custom constructors on the `fn Type::Type(..)` form (removed

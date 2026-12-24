@@ -1,19 +1,28 @@
 import {
-  "moonbitlang/core/async",
   "mizchi/js_core" @core,
 } for "test"
 
+#cfg(target="js")
+import {
+  "moonbitlang/core/async",
+} for "test"
+
 warnings = "-9-67"
+
+pkgtype(kind: "library")
 
 options(
   link: { "wasm-gc": { "use-js-builtin-string": true } },
   targets: {
     "core_interop.mbt": [ "js", "wasm-gc" ],
     "core_js.mbt": [ "js" ],
+    "core_test.mbt": [ "js" ],
     "core_wasm.mbt": [ "wasm-gc" ],
     "deprecated.mbt": [ "js" ],
     "error.mbt": [ "js" ],
     "error_test.mbt": [ "js" ],
+    "ffi_spec_test.mbt": [ "js" ],
+    "impl_test.mbt": [ "js", "wasm-gc" ],
     "nullish.mbt": [ "js" ],
     "nullish_test.mbt": [ "js" ],
     "promise.mbt": [ "js" ],

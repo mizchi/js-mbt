@@ -1,4 +1,4 @@
-# mizchi/js_node/v8
+# mizchi/js_node/node_v8
 
 ## node:v8
 
@@ -18,7 +18,7 @@ import {
 
 ```
 import {
-  "mizchi/js_node/v8",
+  "mizchi/js_node/node_v8",
 }
 ```
 
