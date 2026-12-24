@@ -46,16 +46,16 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "acorn": "^8.16.0",
+    "acorn": "^8.19.2",
     "astring": "^1.9.0",
-    "magic-string": "^0.30.18",
-    "oxc-minify": "^0.127.0",
-    "unplugin": "^3.0.0"
+    "magic-string": "^1.5.3",
+    "oxc-minify": "^0.164.0",
+    "unplugin": "^3.8.0"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.9"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "engines": {
     "node": ">=24.0.0"
