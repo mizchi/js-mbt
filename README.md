@@ -74,8 +74,8 @@ import {
 Developed and CI-tested against:
 
 ```
-moon 0.1.20260915
-moonc v0.10.13
+moon 0.1.20261218
+moonc v1.0.0-rc3
 ```
 
 CI tracks the latest MoonBit release, so a recent toolchain is the supported

@@ -368,6 +368,7 @@ only your manifests and import paths need editing, not your MoonBit code.
 | `mizchi/js/builtins/<pkg>` | `mizchi/js_builtin/<pkg>` |
 | `mizchi/js/web/<pkg>` | `mizchi/js_web/<pkg>` |
 | `mizchi/js/node/<pkg>` | `mizchi/js_node/<pkg>` |
+| `mizchi/js/node/v8` | **`mizchi/js_node/node_v8`** |
 | `mizchi/js/browser/<pkg>` | `mizchi/js_browser/<pkg>` |
 | `mizchi/js/browser/file` | **`mizchi/js_web/file`** |
 | `mizchi/js/deno` | `mizchi/js_deno` |
@@ -375,8 +376,12 @@ only your manifests and import paths need editing, not your MoonBit code.
 | `mizchi/js/webextensions/<pkg>` | `mizchi/js_webextensions/<pkg>` |
 | `mizchi/js/mbtconv` | **`mizchi/js_convert`** |
 
-Three of those need more than a prefix swap:
+Four of those need more than a prefix swap:
 
+- **`v8` is now `node_v8`,** in releases after `js_node` 0.13.1; up to that
+  version it is still `mizchi/js_node/v8`. `moon` reads a trailing `/v8` as a
+  major-version module path. The default alias changes too, so import it as
+  `"mizchi/js_node/node_v8" @v8`, or replace `@v8.` with `@node_v8.`.
 - **`file` moved to `js_web`,** not `js_browser`. `File` extends `Blob` and
   `blob` has always been in `js_web`; neither `File` nor `FileReader` is
   browser-only (Deno, Bun, Node 20+ and Workers all have them). The `@file`
@@ -400,8 +405,8 @@ For the blow-by-blow, including why each split landed where it did, see
 Developed and CI-tested against:
 
 ```
-moon 0.1.20260915
-moonc v0.10.13
+moon 0.1.20261218
+moonc v1.0.0-rc3
 ```
 
 CI tracks the latest MoonBit release, so a recent toolchain is the supported

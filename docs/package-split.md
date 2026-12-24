@@ -256,7 +256,7 @@ build plan の計算に失敗します:
  }
 ```
 
-対象は `mizchi/js/node/<name>` → `mizchi/js_node/<name>` の一括置換で済みます (`assert`, `assert_strict`, `async_hooks`, `buffer`, `child_process`, `dns`, `events`, `fs`, `fs_promises`, `http`, `http2`, `https`, `inspector`, `module`, `net`, `os`, `path`, `process`, `readline`, `readline_promises`, `sqlite`, `stream`, `stream_promises`, `test`, `tls`, `tty`, `url`, `util`, `vm`, `wasi`, `worker_threads`, `zlib`)。例外は `v8` で、`mizchi/js/node/v8` は `mizchi/js_node/node_v8` になります (`mizchi/js_node/v8` はメジャーバージョン付きモジュールのパスと衝突するため)。ルートの `mizchi/js/node` 自体 (`timers` / `cjs` / `esm` の re-export) は `mizchi/js_node` になります。
+対象は `mizchi/js/node/<name>` → `mizchi/js_node/<name>` の一括置換で済みます (`assert`, `assert_strict`, `async_hooks`, `buffer`, `child_process`, `dns`, `events`, `fs`, `fs_promises`, `http`, `http2`, `https`, `inspector`, `module`, `net`, `os`, `path`, `process`, `readline`, `readline_promises`, `sqlite`, `stream`, `stream_promises`, `test`, `tls`, `tty`, `url`, `util`, `vm`, `wasi`, `worker_threads`, `zlib`)。例外は `v8` で、`mizchi/js/node/v8` は `mizchi/js_node/node_v8` になります (`mizchi/js_node/v8` はメジャーバージョン付きモジュールのパスと衝突するため)。このパッケージだけは既定の alias も `@v8` から `@node_v8` に変わるので、`"mizchi/js_node/node_v8" @v8` と import するか、ソース中の `@v8.` を `@node_v8.` に置き換えてください。ルートの `mizchi/js/node` 自体 (`timers` / `cjs` / `esm` の re-export) は `mizchi/js_node` になります。
 
 ### 破壊的変更: `WebSocket::send_buffer`
 
